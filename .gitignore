@@ -1,0 +1,18 @@
+# Database
+data/app.sqlite
+data/*.sqlite
+
+# Environment / secrets
+.env
+.env.local
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Editor
+.vscode/
+.idea/
+
+# Composer (if added later)
+vendor/

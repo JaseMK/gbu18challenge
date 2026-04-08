@@ -1,0 +1,20 @@
+services:
+  web:
+    image: php:8.3-apache
+    container_name: gbu18map
+    ports:
+      - "8000:80"
+    volumes:
+      - ./public:/var/www/html
+      - ./src:/var/www/src
+      - ./data:/var/www/data
+      - ./scripts:/var/www/scripts
+    environment:
+      GBU18_DB_PATH: /var/www/data/app.sqlite
+    working_dir: /var/www/html
+    command: >
+      bash -c "
+        a2enmod rewrite &&
+        php /var/www/scripts/init-db.php &&
+        apache2-foreground
+      "
