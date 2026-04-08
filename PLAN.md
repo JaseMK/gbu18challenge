@@ -221,32 +221,50 @@ gbu18map/
 
 ---
 
-## 10. Build Phases
+## 10. Build Phases & Todo
 
-**Phase 0 — Decisions** *(this doc)*
-- Confirm host capabilities, target km, start date, route, paddler list.
+**Phase 0 — Decisions** ✅
+- [x] Confirm host capabilities, target km, start date, route, paddler list.
 
-**Phase 1 — Skeleton**
-- PHP project layout, SQLite schema, init script.
-- Static dashboard with hardcoded numbers and a placeholder route.
-- MapLibre map rendering with the route line.
+**Phase 1 — Skeleton** ✅
+- [x] PHP project layout, SQLite schema, init script.
+- [x] Static dashboard with hardcoded numbers and a placeholder route.
+- [x] MapLibre map rendering with the route line.
+- [x] Docker Compose dev environment.
 
-**Phase 2 — Admin area**
-- Login, paddler CRUD, activity CRUD (manual entry path first — easiest to test without Strava).
-- Config editor.
+**Phase 2 — Admin area** ✅
+- [x] Session-based login with password hashing (`src/auth.php`).
+- [x] First-run setup flow (set password on first visit).
+- [x] CSRF protection on all POST actions.
+- [x] Admin dashboard (`/admin/`) with key stats.
+- [x] Activity management: add manual, approve/unapprove, edit, delete (`/admin/activities.php`).
+- [x] Paddler management: add, edit, deactivate, merge duplicates (`/admin/paddlers.php`).
+- [x] Config editor: target km, start date, sport types, auto-approve, password change (`/admin/config.php`).
 
-**Phase 3 — Strava integration**
-- Register Strava app (you/manager).
-- One-time OAuth connect page.
-- Club feed poller, dedupe, paddler auto-mapping.
-- `cron.php` endpoint with shared-secret key.
+**Phase 3 — Strava integration** ← next
+- [ ] Register a Strava API application at developers.strava.com.
+- [ ] One-time OAuth connect page (`/admin/strava.php`) — authorise, store refresh token.
+- [ ] Token auto-refresh helper (`src/strava.php`).
+- [ ] Club activities fetcher + heuristic dedupe hash.
+- [ ] Paddler auto-mapping (first+last name → `paddler` row, admin confirms).
+- [ ] Cron endpoint (`/public/cron.php`) secured with shared-secret key.
+- [ ] Poll log entries written on each run.
+- [ ] "Trigger manual poll" button in admin.
 
 **Phase 4 — Aggregation & UI polish**
-- Real totals, leaderboard, animated map marker, badges with unlock dates.
-- Mobile polish, fundraising CTA.
+- [ ] Wire up real Strava data to the public dashboard.
+- [ ] Animated/smooth progress marker on the map.
+- [ ] Badge unlock dates displayed correctly.
+- [ ] Replace placeholder route with real GPX → GeoJSON for UK clubs → Munich.
+- [ ] Fundraising CTA (link to JustGiving / donation page).
+- [ ] Mobile polish pass.
 
 **Phase 5 — Launch**
-- Deploy to host, set up cron, share link.
+- [ ] Deploy to shared host (SFTP / git pull).
+- [ ] Point `data/` outside web root (or verify `.htaccess` deny is in place).
+- [ ] Set up host cron (or external pinger at cron-job.org) for `/cron.php?key=…`.
+- [ ] Smoke-test end-to-end with real Strava club.
+- [ ] Share public URL.
 
 ---
 
@@ -283,4 +301,4 @@ gbu18map/
 - Fundraising URL.
 - Domain.
 
-Ready to move to Phase 1 — scaffold the PHP project, SQLite schema, and a static dashboard with placeholder data.
+Ready to move to Phase 3 — Strava OAuth connect and club feed polling.

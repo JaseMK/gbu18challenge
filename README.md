@@ -31,5 +31,22 @@ php -S localhost:8000 -t public
 
 The DB path can be overridden with the `GBU18_DB_PATH` env var.
 
+## Admin area
+
+Visit `/admin/` to manage the campaign. On first visit you'll be prompted to set a password.
+
+- **Dashboard** — headline stats, last Strava poll status.
+- **Activities** — add manual activities, approve/unapprove, edit, delete.
+- **Paddlers** — add, edit, deactivate, merge duplicates.
+- **Config** — target km, campaign start date, allowed sport types, auto-approve toggle, password change.
+
 ## Status
-Phase 1 complete: project skeleton, SQLite schema, static dashboard with placeholder UK→Munich route and MapLibre map. No Strava integration yet — that's Phase 3. Phase 2 (admin area + manual activity entry) is next.
+
+| Phase | Description | Status |
+|---|---|---|
+| 0 | Decisions & planning | ✅ complete |
+| 1 | Project skeleton, schema, static dashboard, MapLibre map | ✅ complete |
+| 2 | Admin area — login, activity & paddler CRUD, config | ✅ complete |
+| 3 | Strava OAuth, club feed poller, cron endpoint | ⬜ next |
+| 4 | Real data wired up, map polish, fundraising CTA | ⬜ |
+| 5 | Deploy to shared host, cron, launch | ⬜ |

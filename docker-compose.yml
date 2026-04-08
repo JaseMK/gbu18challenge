@@ -3,7 +3,7 @@ services:
     image: php:8.3-apache
     container_name: gbu18map
     ports:
-      - "8000:80"
+      - "8001:80"
     volumes:
       - ./public:/var/www/html
       - ./src:/var/www/src
